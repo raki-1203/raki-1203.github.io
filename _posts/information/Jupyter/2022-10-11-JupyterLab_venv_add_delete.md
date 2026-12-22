@@ -1,5 +1,7 @@
 ---
 title: "JupyterLab 에 가상환경(Virtualenv) 연결, 삭제하기"
+excerpt: "JupyterLab에 파이썬 가상환경을 커널로 추가하고 삭제하는 명령어. 커널이 안 보이거나 패키지를 못 찾을 때 확인할 점도 정리했다."
+last_modified_at: 2026-12-22
 
 categories:
   - Jupyter
@@ -9,6 +11,46 @@ tags:
 ---
 
 # JupyterLab 에 가상환경(Virtualenv) 연결, 삭제하기
+
+## 명령어만 빠르게 (2026년 12월 업데이트)
+
+**추가하기** (맥, 리눅스)
+
+```bash
+python -m venv venv
+source venv/bin/activate
+pip install ipykernel
+python -m ipykernel install --user --name myproject --display-name "My Project"
+```
+
+윈도우는 두 번째 줄만 `venv\Scripts\activate`로 바꾸면 된다.
+
+**확인하고 삭제하기**
+
+```bash
+jupyter kernelspec list
+jupyter kernelspec uninstall myproject
+```
+
+2026년 12월에 Python 3.14.3, ipykernel 7.4.0으로 맥에서 다시 실행해 추가와 삭제가 되는 것을 확인했다.
+
+### 자주 막히는 곳
+
+- **`--name`은 폴더 이름이 아니다.** Jupyter가 커널을 구분하는 이름이고, 삭제할 때 이 이름을 쓴다. 프로젝트마다 다르게 지어야 한다. 같은 이름을 다시 쓰면 앞의 커널을 덮어쓴다.
+- **커널을 삭제해도 가상환경 폴더는 남는다.** 목록에서만 빠진다. 폴더까지 없애려면 따로 지워야 한다.
+- **가상환경 폴더를 옮기거나 지우면 커널이 실행되지 않는다.** 커널에는 처음 만든 파이썬 경로가 저장돼 있다. 옮긴 뒤에는 새 위치에서 가상환경을 다시 만들고 커널도 다시 추가하자.
+- **설치한 패키지를 못 찾는다면** 노트북에서 아래를 실행해 지금 어떤 파이썬을 쓰는지 확인한다.
+
+```python
+import sys
+print(sys.executable)
+```
+
+가상환경 폴더의 경로가 나오지 않으면 오른쪽 위에서 커널을 바꿔야 한다.
+
+아래는 화면과 함께 한 단계씩 설명한 글이다.
+
+## 이 글을 쓴 이유
 
 Python 을 이용해 AI 모델링을 하다보면 Jupyter 를 사용할 일이 많이 있음
 
@@ -70,9 +112,9 @@ venv 라는 이름을 가진 가상환경을 만들겠다는 의미
 
 ## 4. Jupyter Lab 에 Kernel 추가
 
-추가할 가상환경과 Jupyter 에 Display 할 이름을 지정하고 명령어를 수행함
+커널을 구분할 이름과 Jupyter 에 Display 할 이름을 지정하고 명령어를 수행함
 
-`python -m ipykernel install --user --name [가상환경폴더] --display-name [Jupyter Lab 에서 보여질 이름]`
+`python -m ipykernel install --user --name [커널 이름] --display-name [Jupyter Lab 에서 보여질 이름]`
 
 ex) `python -m ipykernel install --user --name venv --display-name test_venv`
 
