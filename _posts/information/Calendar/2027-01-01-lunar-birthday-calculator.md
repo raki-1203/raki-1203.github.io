@@ -24,7 +24,7 @@ toc: false
 .lunar-calc .lunar-calc__leap { display: flex; align-items: center; gap: .5em; min-height: 48px; margin: .25em 0; font-size: 1rem; }
 .lunar-calc__leap input { width: 22px; height: 22px; margin: 0; }
 .lunar-calc button { width: 100%; min-height: 48px; border: 0; border-radius: 6px; background: #1f5f8b; color: #fff; font-size: 1.125rem; font-weight: bold; cursor: pointer; }
-.lunar-calc button:focus-visible { outline: 3px solid #f0a500; outline-offset: 2px; }
+.lunar-calc button:focus-visible, .lunar-calc__leap input:focus-visible { outline: 3px solid #f0a500; outline-offset: 2px; }
 .lunar-calc .lunar-calc__title { margin-top: 1.25em; font-size: 1.125rem; font-weight: bold; }
 .lunar-calc .lunar-calc__notice { margin-top: .5em; padding: .6em .75em; border-radius: 6px; background: #fff6e0; font-size: .9375rem; }
 .lunar-calc .lunar-calc__list { margin: .5em 0 0; padding: 0; list-style: none; }

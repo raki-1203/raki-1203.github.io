@@ -173,6 +173,11 @@
     }
   }
 
+  // 입력을 바꾸면 이전 날짜의 결과가 남아 헷갈리지 않게 지운다.
+  root.addEventListener('change', function () {
+    document.getElementById('lunar-result').textContent = '';
+  });
+
   root.querySelector('button').addEventListener('click', function () {
     var month = Number(document.getElementById('lunar-month').value);
     var day = Number(document.getElementById('lunar-day').value);
